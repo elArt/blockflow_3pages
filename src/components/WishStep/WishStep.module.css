@@ -1,0 +1,73 @@
+.panel {
+  width: min(100%, 520px);
+  min-height: calc(100vh - 130px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.list {
+  width: min(100%, 320px);
+  margin: 28px auto 32px;
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.04);
+}
+
+.option:hover {
+  border-color: #bdeee7;
+}
+
+.selectedOption {
+  border-color: #16c2ad;
+  background: #f0fffc;
+}
+
+.actions {
+  min-height: 56px;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.continueButton {
+  min-width: 112px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: #16c2ad;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.continueButton:disabled {
+  background: #bdeee7;
+  cursor: not-allowed;
+}

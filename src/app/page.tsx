@@ -1,66 +1,106 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import { useState, useEffect, use } from 'react';
+import { OnboardingLayout } from '@/components/OnboardingLayout/OnboardingLayout';
+import { ProgressStep } from '@/components/ProgressStep/ProgressStep';
+import { WeightStep } from '@/components/WeightStep/WeightStep';
+import { WishStep } from '@/components/WishStep/WishStep';
+import type { OnboardingData } from '@/types/onboarding';
+
+const totalSteps = 3;
+
+const initialData: OnboardingData = {
+  wish: '',
+  weight: '',
+  unit: 'lbs',
+};
+
+const storageKey = 'onboarding-state';
+
+type StoredOnboardingState = {
+  step: number;
+  data: OnboardingData;
+};
+
 
 export default function Home() {
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [step, setStep] = useState(1);
+  const [data, setData] = useState<OnboardingData>(initialData);
+
+  useEffect(() => {
+    const savedState = window.localStorage.getItem(storageKey);
+    if (savedState) {
+      try{
+        const parsedState = JSON.parse(savedState) as StoredOnboardingState;
+        if (parsedState.step >= 1 && parsedState.step <= totalSteps) {
+          setStep(parsedState.step);
+        }
+        setData({...initialData,...parsedState.data});
+
+      }catch{
+        window.localStorage.removeItem(storageKey);
+      }
+    }
+    setIsHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        step,
+        data,
+      } as StoredOnboardingState)
+    );
+  }, [step, data, isHydrated]);
+
+
+  const progress = (step / totalSteps) * 100;
+
+  const handleNext = () => {
+    if (step < totalSteps) {
+      setStep((currentStep) => currentStep + 1);
+    }
+  };
+
+  const handleBack = () => {
+    if (step > 1) {
+      setStep((currentStep) => currentStep - 1);
+    }
+  };
+
+  const updateData = (patch: Partial<OnboardingData>) => {
+    setData((currentData) => ({ ...currentData, ...patch }));
+  };
+
+  const handleRestart = () => {
+    setStep(1);
+    setData(initialData);
+    window.localStorage.removeItem(storageKey);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <OnboardingLayout
+      progress={progress}
+      canGoBack={step > 1}
+      onBack={handleBack}
+    >
+      {step === 1 && (
+        <WishStep
+          data={data}
+          onChange={updateData}
+          onNext={handleNext}
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+
+      {step === 2 && (
+        <WeightStep data={data} onChange={updateData} onNext={handleNext} />
+      )}
+
+      {step === 3 && <ProgressStep onRestart={handleRestart} />}
+    </OnboardingLayout>
   );
 }

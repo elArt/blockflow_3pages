@@ -1,0 +1,97 @@
+.panel {
+  width: min(100%, 520px);
+  min-height: calc(100vh - 130px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding-top: 20px;
+}
+
+.circleProgress {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at center, #fbfbfe 62%, transparent 63%),
+    conic-gradient(#16c2ad var(--progress-value), #edf0f5 0);
+  color: #16a895;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.circleProgress span {
+  display: grid;
+  place-items: center;
+}
+
+.copy {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.copy strong {
+  color: #111827;
+  font-size: 13px;
+}
+
+.copy p {
+  margin: 6px 0 0;
+  color: #8a909d;
+  font-size: 10px;
+}
+
+.reviewCard {
+  width: min(100%, 320px);
+  margin-top: 72px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #ecfbdc;
+  color: #3f4a37;
+  text-align: left;
+  font-size: 9px;
+}
+
+.reviewStars {
+  display: inline-block;
+  color: #ffd23f;
+  letter-spacing: 1px;
+}
+
+.reviewCard span {
+  float: right;
+  color: #4b5563;
+  font-weight: 700;
+}
+
+.reviewCard p {
+  margin: 4px 0 0;
+}
+
+.actions {
+  min-height: 56px;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.continueButton {
+  min-width: 112px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: #16c2ad;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}

@@ -1,0 +1,167 @@
+.panel {
+  width: min(100%, 520px);
+  min-height: calc(100vh - 130px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.accentText {
+  color: #16c2ad;
+}
+
+.unitSwitch {
+  width: fit-content;
+  margin: 24px auto 12px;
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
+}
+
+.unitButton {
+  min-width: 42px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.activeUnitButton {
+  background: #16c2ad;
+  color: #ffffff;
+}
+
+.weightField {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  color: #111827;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.weightField input {
+  width: 120px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: right;
+  font-size: inherit;
+  outline: none;
+}
+
+.weightField input::placeholder {
+  color: #9ca3af;
+}
+
+.weightField span:last-child {
+  font-size: 18px;
+}
+
+.weightHint {
+  min-height: 16px;
+  margin: 6px 0 24px;
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+.weightHintError {
+  color: #ef4444;
+}
+
+.goalCard {
+  width: min(100%, 360px);
+  margin: 0 auto 28px;
+  padding: 14px 18px;
+  border: 1px solid #d8dbe3;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #343843;
+  text-align: center;
+}
+
+.goalCardTitle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.goalCardTitle strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.goalIcon {
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #d8dbe3;
+  border-radius: 6px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.goalCard p {
+  margin: 0;
+  color: #565b66;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.actions {
+  min-height: 56px;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.continueButton {
+  min-width: 112px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: #16c2ad;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.continueButton:disabled {
+  background: #bdeee7;
+  cursor: not-allowed;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
